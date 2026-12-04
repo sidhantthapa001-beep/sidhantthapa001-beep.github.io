@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T Sidhant · Web Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0D1A;--card:#121730;--ink:#EDF1FF;--muted:#9AA5C8;--a:#6EE7F9;--b:#A78BFA;--c:#F472B6;--line:#232B52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F3F5FF;--card:#FFFFFF;--ink:#12163A;--muted:#525B84;--a:#0E7490;--b:#6D28D9;--c:#BE185D;--line:#D5DAF2}}
+:root[data-theme="light"]{--bg:#F3F5FF;--card:#FFFFFF;--ink:#12163A;--muted:#525B84;--a:#0E7490;--b:#6D28D9;--c:#BE185D;--line:#D5DAF2}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.6;font-size:17px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,color-mix(in srgb,var(--b) 28%,transparent),transparent),radial-gradient(500px 400px at 90% 30%,color-mix(in srgb,var(--a) 22%,transparent),transparent),radial-gradient(500px 400px at 40% 100%,color-mix(in srgb,var(--c) 18%,transparent),transparent)}
+main{max-width:980px;margin:0 auto;padding:64px 24px 80px}
+a{color:var(--a)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.hello{color:var(--a);font-size:15px;margin:0 0 12px}
+h1{font-size:clamp(48px,12vw,108px);line-height:1;margin:0 0 14px;letter-spacing:-.03em;background:linear-gradient(100deg,var(--a),var(--b),var(--c),var(--a));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:250% 0}}
+.role{font-size:clamp(20px,3.6vw,30px);margin:0 0 22px;min-height:1.5em}
+.role span{color:var(--c);border-right:3px solid var(--c);padding-right:4px}
+.intro{max-width:56ch;color:var(--muted);margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.btns a{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;transition:transform .2s,border-color .2s}
+.btns a:hover{transform:translateY(-3px);border-color:var(--a)}
+.btns li:first-child a{background:linear-gradient(100deg,var(--a),var(--b));color:#0A0D1A;border:0;font-weight:700}
+section{margin-top:84px}
+h2{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
+h2::before{content:"// ";color:var(--b);font-family:"JetBrains Mono",monospace}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--b);box-shadow:0 18px 40px -18px var(--b)}
+.num{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--c)}
+.card h3{margin:0;font-size:22px}
+.card p{margin:0;color:var(--muted);flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a)}
+.card a{font-weight:700;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.skills li{padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-family:"JetBrains Mono",monospace;font-size:14px}
+footer{margin-top:90px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+@media (max-width:700px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-size:38px;line-height:1.1;background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box .ic{font-size:28px}
+.box h3{margin:8px 0 6px;font-size:20px}
+.box p{margin:0;color:var(--muted);font-size:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;border-left:3px solid var(--b);padding:4px 0 4px 16px}
+.steps li::before{content:"0" counter(s);font-family:"JetBrains Mono",monospace;color:var(--c);font-size:14px;display:block}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+.edu{border-left:3px solid var(--a);padding-left:18px}
+.edu h3{margin:0;font-size:20px}.edu p{margin:2px 0;color:var(--muted)}
+.contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:44px 24px}
+.contact h2::before{content:""}
+.contact .btns{justify-content:center}
+.tt{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:5}
+.tt:hover{border-color:var(--a)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){h1{animation:none}*{transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="hello mono">&gt; hello, world. I’m</p>
+    <h1>T Sidhant</h1>
+    <p class="role">I build <span id="word">websites</span></p>
+    <p class="intro">Second-year B.Tech student learning front-end and full-stack web development. I turn rough ideas into fast, clean, working pages, and I’m aiming for a career as a web developer.</p>
+    <ul class="btns">
+      <li><a href="#projects">See my projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://github.com/sidhantthapa001-beep">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/your-username">LinkedIn</a></li>
+      <li><a href="mailto:you@example.com">Email me</a></li>
+    </ul>
+  </header>
+
+  <section id="about" class="rv">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a second-year B.Tech student who enjoys building things for the web. What started with a simple café page grew into apps that call live APIs, save data in the browser and handle real user input.</p>
+        <p>I learn by building: every project here began as a small idea and became something I could put online and share. I care about pages that load fast, look clean on any screen and are easy to use.</p>
+        <p>Right now I’m working through the Web Designing Workshop (BCS353) and getting ready for internships and entry-level web developer roles.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-n="5">0</b><span>Projects built</span></div>
+        <div class="stat"><b data-n="3">0</b><span>Core languages</span></div>
+        <div class="stat"><b data-n="1">0</b><span>Live API integrated</span></div>
+        <div class="stat"><b data-n="100" data-s="%">0</b><span>Responsive layouts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>What I do</h2>
+    <div class="three">
+      <div class="box"><div class="ic">🎨</div><h3>Responsive websites</h3><p>Clean, mobile-friendly pages built with semantic HTML and modern CSS.</p></div>
+      <div class="box"><div class="ic">⚡</div><h3>Interactive web apps</h3><p>JavaScript apps with live data, filters, carts and saved state.</p></div>
+      <div class="box"><div class="ic">🔌</div><h3>API integration</h3><p>Fetching real data, handling loading states and showing friendly errors.</p></div>
+    </div>
+  </section>
+
+  <section id="projects" class="rv">
+    <h2>Five projects</h2>
+    <p class="sub">Real things I built. Each one has a live version.</p>
+    <div class="grid">
+      <article class="card"><span class="num">01</span><h3>Brew Haven Café</h3><p>A responsive coffee shop website with a menu, story section and opening hours.</p><div class="chips"><span>HTML</span><span>CSS</span></div><a href="https://sidhantthapa001-beep.github.io/thheee-cafffeee/">Live site →</a></article>
+      <article class="card"><span class="num">02</span><h3>Weather Dashboard</h3><p>Search any city and see live temperature, humidity and wind speed from the Open-Meteo API.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span></div><a href="#">Live site →</a></article>
+      <article class="card"><span class="num">03</span><h3>Task &amp; Study Planner</h3><p>Add, complete and delete study tasks, filter by status, and keep them saved after a refresh.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span></div><a href="#">Live site →</a></article>
+      <article class="card"><span class="num">04</span><h3>Expense &amp; Budget Tracker</h3><p>Log income and expenses in rupees and watch your balance and totals update instantly.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span></div><a href="#">Live site →</a></article>
+      <article class="card"><span class="num">05</span><h3>TechGear Store</h3><p>A shopping page with a product grid and a cart with quantities and a running total.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a href="#">Live site →</a></article>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>Skills</h2>
+    <ul class="skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li><li>Responsive design</li><li>REST APIs</li><li>localStorage</li></ul>
+  </section>
+
+  <section class="rv">
+    <h2>Career goal</h2>
+    <p class="intro">Web Developer. I want to build and ship real products, and keep learning React and back-end development along the way.</p>
+  </section>
+
+  <section class="rv">
+    <h2>How I work</h2>
+    <ol class="steps">
+      <li><b>Plan</b><span>Sketch the idea and the features it really needs.</span></li>
+      <li><b>Build</b><span>Write clean HTML, CSS and JavaScript, one piece at a time.</span></li>
+      <li><b>Test</b><span>Check it on phone and desktop, and try to break it.</span></li>
+      <li><b>Ship</b><span>Push to GitHub, publish with Pages and check every link.</span></li>
+    </ol>
+  </section>
+
+  <section class="rv">
+    <h2>Learning next</h2>
+    <ul class="skills"><li>React</li><li>Node.js</li><li>Databases</li><li>TypeScript</li><li>Accessibility</li></ul>
+  </section>
+
+  <section class="rv">
+    <h2>Education</h2>
+    <div class="edu"><h3>B.Tech, Second Year</h3><p>Web Designing Workshop (BCS353), Academic Session 2026–27</p><p class="mono" style="font-size:14px">Your college name here</p></div>
+  </section>
+
+  <section id="contact" class="rv">
+    <div class="contact">
+      <h2>Let’s build something</h2>
+      <p class="sub">Open to internships, collaborations and web projects.</p>
+      <ul class="btns">
+        <li><a href="mailto:you@example.com">Email me</a></li>
+        <li><a href="https://github.com/sidhantthapa001-beep">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/your-username">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>© 2026 T Sidhant · Web Designing Workshop (BCS353)</footer>
+</main>
+<script>
+document.documentElement.classList.add("js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var words=["websites","web apps","clean interfaces","things that work"],wi=0,ci=words[0].length,del=true,el=document.getElementById("word");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){(function tick(){
+  var w=words[wi];
+  if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci>=words[wi].length){del=true;el.textContent=words[wi];return setTimeout(tick,1600)}}
+  el.textContent=words[wi].slice(0,Math.max(ci,0))||"\u00a0";
+  setTimeout(tick,del?45:85);
+})()}
+</script>
+<button class="tt" id="tt" aria-label="Toggle light and dark theme">◐</button>
+<script>
+(function(){
+var r=document.documentElement,b=document.getElementById("tt");
+try{var t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t)}catch(e){}
+b.onclick=function(){var dark=r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":!matchMedia("(prefers-color-scheme: light)").matches;var n=dark?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}};
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,n=+el.dataset.n,sfx=el.dataset.s||"",i=0;if(rm){el.textContent=n+sfx;return}var iv=setInterval(function(){i+=Math.max(1,Math.ceil(n/30));if(i>=n){i=n;clearInterval(iv)}el.textContent=i+sfx},40)})},{threshold:.5});
+document.querySelectorAll("[data-n]").forEach(function(el){co.observe(el)});
+})();
+</script>
+</body>
+</html>
